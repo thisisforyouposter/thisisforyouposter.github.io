@@ -64,6 +64,16 @@ SITE_CSS = CSS_MARK + """
 """
 
 
+def jpeg_uri(path, width=600, quality=84) -> str:
+    """이미지 파일 → data URI. (apply_site_updates에서 쓰므로 먼저 정의)"""
+    im = Image.open(path).convert("RGB")
+    h = round(im.height * width / im.width)
+    im = im.resize((width, h), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=quality, optimize=True, progressive=True)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
 def apply_site_updates(html: str) -> str:
     if CSS_MARK not in html:
         i = html.index("</style>")
@@ -77,6 +87,20 @@ def apply_site_updates(html: str) -> str:
     html = html.replace(
         '<p class="cta-note">돌잔치 덕담카드는 정식 출시 준비 중이에요. 카톡으로 먼저 문의해 주시면 가장 빠르게 안내드립니다.</p>',
         '<p class="cta-note">돌잔치 덕담카드도 정식 출시되어 스마트스토어에서 바로 구매하실 수 있어요.</p>',
+    )
+
+    # 덕담카드 카톡 버튼 아래 안내 문구 삭제 (2026-12-09 요청)
+    html = re.sub(
+        r'\s*<p class="cta-note">돌잔치 덕담카드도 정식 출시되어[^<]*</p>',
+        "", html,
+    )
+
+    # 덕담카드 카드 썸네일: 텍스트 자리표시자 → 스마트스토어 새 대표사진
+    deck_uri = jpeg_uri(ROOT / "img-src" / "deck-new.jpg", 600, 84)
+    html = re.sub(
+        r'(<a class="store-card store-card--wide" href="https://mkt\.shopping\.naver\.com/link/6b068e664905c31ea236bc7e"[^>]*>\s*<img class="thumb" src=")[^"]+(")',
+        lambda m: m.group(1) + deck_uri + m.group(2),
+        html,
     )
 
     # 기존 두 프롬프트 끝에 300 DPI 문구 추가
@@ -219,17 +243,23 @@ def data_uri(path: pathlib.Path, width=800, quality=84) -> str:
 
 
 def fig(path, alt, cap):
-    uri = data_uri(WS / path)
+    src = WS / path
+    with Image.open(src) as _im:
+        w_px, h_px = _im.size
+    w = 800
+    h = round(h_px * w / w_px)
+    uri = data_uri(src)
     return (
         f'<figure>\n'
-        f'          <img src="{uri}" width="800" height="1067" alt="{alt}" loading="lazy">\n'
+        f'          <img src="{uri}" width="{w}" height="{h}" alt="{alt}" loading="lazy">\n'
         f'          <figcaption>{cap}</figcaption>\n'
         f'        </figure>'
     )
 
 
 def shots(*items):
-    return '<div class="shots">\n        ' + "\n        ".join(fig(*it) for it in items) + "\n      </div>"
+    cls = "shots shots--single" if len(items) == 1 else "shots"
+    return f'<div class="{cls}">\n        ' + "\n        ".join(fig(*it) for it in items) + "\n      </div>"
 
 
 USAGE = ('<div class="usage">\n'
@@ -343,6 +373,9 @@ TEMPLATE = """<!DOCTYPE html>
 
 EXTRA_CSS = """
 <style>
+  /* 샘플 사진이 한 장인 페이지: 폴라로이드 한 장을 폭 전체로 */
+  .shots.shots--single{ grid-template-columns: 1fr; }
+  .shots.shots--single figure{ transform: rotate(-.4deg); }
   .concept-tag{
     display: inline-block;
     margin: 0 0 12px;
@@ -465,14 +498,12 @@ snow_tabs = '''<div class="tabs" role="tablist" aria-label="버전 선택">
 snow_body = panel(
     "panel-santa", True, "CONCEPT 03 · SANTA", "눈밭 위 산타 원거리 풀샷",
     "광활한 눈밭 저 멀리, 산타 옷을 입은 작은 아이 하나와 2단 눈사람. 라이카 필름 톤의 조용한 원거리 풀샷.",
-    shots(("deliverables/insta-3concepts-v3/01a_snow_leica_santa_girl_bg3.png", "눈밭 라이카 산타 원거리 풀샷 - 여아 예시", "여아"),
-          ("deliverables/insta-3concepts-v3/01a_snow_leica_santa_boy.png", "눈밭 라이카 산타 원거리 풀샷 - 남아 예시", "남아")),
+    shots(("attachments/2026-12-09/IMG_8149-de48120fcfc5474998a5ceeaa9498122.jpg", "눈밭 라이카 필름 산타 원거리 풀샷 예시", "산타 버전"),),
     "PROMPT · SNOW SANTA", "prompt-snow-santa", "snow-santa",
 ) + "\n\n    " + panel(
     "panel-rudolph", False, "CONCEPT 03 · RUDOLPH", "눈밭 위 루돌프 원거리 풀샷",
     "같은 눈밭 구도에 루돌프 후드 점프수트 버전. 위 탭에서 산타·루돌프를 바꿔가며 프롬프트를 복사하세요.",
-    shots(("deliverables/insta-3concepts-v3/01b_snow_leica_rudolph_boy.png", "눈밭 라이카 루돌프 원거리 풀샷 - 남아 예시", "남아"),
-          ("deliverables/insta-3concepts-v3/01b_snow_leica_rudolph_girl.png", "눈밭 라이카 루돌프 원거리 풀샷 - 여아 예시", "여아")),
+    shots(("attachments/2026-12-09/IMG_8148-c4fe6e7443324eb2bef05bbf43cec5e7.jpg", "눈밭 라이카 필름 루돌프 원거리 풀샷 예시", "루돌프 버전"),),
     "PROMPT · SNOW RUDOLPH", "prompt-snow-rudolph", "snow-rudolph",
 )
 
@@ -507,8 +538,7 @@ build("peephole", dict(
     kicker="CONCEPT 04",
     section_title="정면 중앙 황동 외시경 피시뷰",
     section_sub="이 페이지에서는 외시경 컨셉 하나만 담았어요.",
-    body=shots(("deliverables/insta-3concepts-v4/02_peephole_boy.png", "현관문 외시경 피시뷰 - 남아 예시", "남아"),
-               ("deliverables/insta-3concepts-v4/02_peephole_girl.png", "현관문 외시경 피시뷰 - 여아 예시", "여아"))
+    body=shots(("work/xmas-site/img-src/peephole-clean.jpg", "현관문 외시경 피시뷰 예시", "외시경 피시뷰"),)
     + "\n\n      " + USAGE + "\n\n      " + prompt_card("PROMPT · PEEPHOLE", "prompt-peephole", "peephole")
     + "\n\n      " + SCROLL_CTA,
     prompts=["prompt-peephole"],
@@ -527,8 +557,7 @@ build("santa3cut", dict(
     kicker="CONCEPT 05",
     section_title="산타 3컷 + 왕방울 루돌프코 (수염 없음)",
     section_sub="이 페이지에서는 3컷 포토스트립 컨셉 하나만 담았어요.",
-    body=shots(("deliverables/insta-3concepts-v4/03_3cut_santa_nose_boy.png", "산타 3컷 포토스트립 왕방울 루돌프코 - 남아 예시", "남아"),
-               ("deliverables/insta-3concepts-v4/03_3cut_santa_nose_girl.png", "산타 3컷 포토스트립 왕방울 루돌프코 - 여아 예시", "여아"))
+    body=shots(("work/xmas-site/img-src/santa3cut-strip.jpg", "산타 3컷 포토스트립 예시", "산타 3컷 포토스트립"),)
     + "\n\n      " + USAGE + "\n\n      " + prompt_card("PROMPT · 3-CUT SANTA", "prompt-santa3cut", "santa3cut")
     + "\n\n      " + SCROLL_CTA,
     prompts=["prompt-santa3cut"],
