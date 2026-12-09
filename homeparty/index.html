@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>너를위한포스터 · Y2K 유럽 빈티지 홈파티 스냅 | 크리스마스 AI 사진 프롬프트</title>
@@ -578,6 +577,131 @@
     margin: 0;
   }
 
+  /* ── 프롬프트 복사 아래: 인쇄 섹션으로 스크롤 유도 ── */
+  .scroll-cta{
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin: 12px 0 0;
+    padding: 13px 14px;
+    background: linear-gradient(180deg, #FFF8EA 0%, #F3E4CB 100%);
+    border: 1px solid rgba(173,133,82,.55);
+    border-radius: 4px;
+    color: var(--burgundy-d);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(74,20,32,.08);
+    transition: transform .12s ease, box-shadow .12s ease, border-color .16s ease;
+    -webkit-tap-highlight-color: transparent;
+    word-break: keep-all;
+  }
+  .scroll-cta .scroll-emoji{ font-size: 13px; line-height: 1; }
+  .scroll-cta svg{ width: 13px; height: 13px; flex: none; color: var(--gold); }
+  .scroll-cta:hover, .scroll-cta:focus-visible{
+    border-color: var(--gold);
+    box-shadow: 0 4px 14px rgba(74,20,32,.14);
+    outline: none;
+  }
+  .scroll-cta:active{ transform: translateY(1px); }
+
+  /* ── PRINT IT 후기·출고 신뢰 배지 ── */
+  #print-it{ scroll-margin-top: 12px; }
+  .cta h2 em{ font-style: normal; color: var(--gold-l); }
+  .cta-lede{
+    margin: 12px auto 16px;
+    max-width: 320px;
+    font-size: 12px;
+    line-height: 1.75;
+    color: rgba(242,231,213,.82);
+    word-break: keep-all;
+  }
+  .cta-lede b{ color: #FBF3E6; font-weight: 700; }
+  .cta-proof{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    max-width: 320px;
+    margin: 0 auto 16px;
+  }
+  .cta-proof div{
+    padding: 9px 4px 8px;
+    background: rgba(248,239,223,.06);
+    border: 1px solid rgba(201,165,116,.3);
+    border-radius: 4px;
+    line-height: 1.35;
+  }
+  .cta-proof strong{
+    display: block;
+    font-family: var(--serif);
+    font-size: 12px;
+    font-weight: 700;
+    color: #F6E3C4;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+  .cta-proof span{
+    display: block;
+    margin-top: 3px;
+    font-size: 9.5px;
+    color: rgba(242,231,213,.72);
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+
+  /* ── 덕담카드: 정식 출시 준비 중 배지 ── */
+  .store-card .card-badge{
+    display: inline-block;
+    margin: 0 2px 4px;
+    padding: 3px 7px;
+    background: rgba(254,229,0,.13);
+    border: 1px solid rgba(254,229,0,.5);
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #FEE500;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+  .store-card--wide .card-badge{ margin: 0 0 4px; }
+
+  /* ── 카카오톡 채널 문의 버튼 ── */
+  .btn-kakao{
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    width: 100%;
+    max-width: 320px;
+    margin: 12px auto 0;
+    padding: 12px 16px;
+    background: #FEE500;
+    color: #3C1E1E;
+    border-radius: 3px;
+    text-decoration: none;
+    box-shadow: 0 4px 0 rgba(0,0,0,.2), 0 8px 18px rgba(0,0,0,.18);
+    transition: transform .12s ease, box-shadow .12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-kakao:active{ transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+  .btn-kakao:focus-visible{ outline: 2px solid var(--gold-l); outline-offset: 2px; }
+  .btn-kakao .kakao-line{
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em;
+  }
+  .btn-kakao svg{ width: 16px; height: 16px; flex: none; }
+  .btn-kakao .kakao-sub{
+    font-size: 10px; font-weight: 500;
+    color: rgba(60,30,30,.72); letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+  .cta-note{
+    margin: 12px auto 0;
+    max-width: 320px;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: rgba(242,231,213,.68);
+    word-break: keep-all;
+  }
+
   /* ───────────── FOOTER ───────────── */
   footer{
     background: var(--burgundy-d);
@@ -773,6 +897,12 @@
         <button class="more-btn" type="button" data-toggle="preview-home" aria-expanded="false">전체 보기</button>
       </div>
     </div>
+
+    <a class="scroll-cta" href="#print-it" data-scroll-to="print-it">
+      <span class="scroll-emoji" aria-hidden="true">✨</span>
+      <span>만든 AI 사진, 더 예쁘게 간직하는 법 보기</span>
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v9M4.5 8.5 8 12l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
   </section>
 
 <section class="tips">
@@ -788,11 +918,16 @@
     </ul>
   </section>
 
-  <!-- [SMART STORE LINK HERE] 아래 href의 주소만 수진 님 스마트스토어 주소로 바꾸면 됩니다. -->
-  <section class="cta">
+<section class="cta" id="print-it">
     <p class="cta-kicker">PRINT IT</p>
-    <h2>만든 사진, 고급 포스터로 인쇄해서 받아보세요</h2>
-    <p>집에서 출력하는 것과는 다릅니다. 아이 사진을 고급 포스터로 인쇄해 크리스마스 선물·액자로 남겨보세요.</p>
+    <h2>만든 사진, <em>고급 포스터</em>로 인쇄해<br>포토존을 완성하세요</h2>
+    <p class="cta-lede">집에서 출력하는 것과는 다릅니다. <b>아이 기념일(100일·200일·300일~)</b>, <b>돌잔치 포스터</b>, <b>백일</b>, <b>웨딩포스터</b>까지 — 포토존을 꾸미는 순간에 딱 맞는 고급 포스터로 인쇄해 드려요.</p>
+
+    <div class="cta-proof">
+      <div><strong>★4.96~5.0</strong><span>실제 구매 후기</span></div>
+      <div><strong>리뷰 560건+</strong><span>누적 후기로 증명</span></div>
+      <div><strong>당일·익일</strong><span>영업일 기준 빠른 출고</span></div>
+    </div>
 
     <div class="store-cards">
       <!-- [SMART STORE PRODUCTS] 상품 5종 — 각 카드가 해당 상품의 mkt.shopping.naver.com 링크로 연결됩니다. -->
@@ -820,6 +955,7 @@
         <img class="thumb" src="data:image/jpeg;base64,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" width="600" height="600" alt="돌잔치 덕담카드 10매">
         <span class="card-text">
           <span class="card-name">돌잔치 덕담카드 10매</span>
+          <span class="card-badge">정식 출시 준비 중 · 카톡으로 문의주세요</span>
           <span class="card-meta">포토테이블 · 엽서 · ★5.0</span>
         </span>
         <svg class="card-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -830,6 +966,15 @@
       스마트스토어에서 보기
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9.5M9 4.5 12.5 8 9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
+
+    <a class="btn-kakao" href="https://pf.kakao.com/_HQFVn" target="_blank" rel="noopener noreferrer">
+      <span class="kakao-line">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-5.06 0-9.16 3.18-9.16 7.1 0 2.5 1.65 4.7 4.13 5.98l-.84 3.16c-.08.3.26.55.52.38l3.7-2.47c.53.06 1.08.1 1.65.1 5.06 0 9.16-3.18 9.16-7.1S17.06 3.2 12 3.2z" fill="currentColor"/></svg>
+        카카오톡 채널로 문의하기
+      </span>
+      <span class="kakao-sub">@너를위한포스터 · 덕담카드 · 주문제작 상담</span>
+    </a>
+    <p class="cta-note">돌잔치 덕담카드는 정식 출시 준비 중이에요. 카톡으로 먼저 문의해 주시면 가장 빠르게 안내드립니다.</p>
   </section>
 
   <!-- ───────────── FOOTER ───────────── -->
@@ -937,6 +1082,18 @@ Change only their pose, outfit, and background into a candid 3:4 vertical Y2K So
       var open = pre.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.textContent = open ? '접기' : '전체 보기';
+    });
+  });
+
+  /* ── 프롬프트 아래 유도 버튼 → PRINT IT 섹션으로 부드럽게 스크롤 ── */
+  document.querySelectorAll('[data-scroll-to]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var target = document.getElementById(link.getAttribute('data-scroll-to'));
+      if (!target || !target.scrollIntoView) return;
+      e.preventDefault();
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', '#' + target.id);
     });
   });
 
