@@ -103,6 +103,31 @@ def apply_site_updates(html: str) -> str:
         html,
     )
 
+    # AI 사진 인쇄 상품(13934611893) 카드 — PRINT IT 목록 맨 위(2단 전체 폭)
+    if "store-card--ai" not in html:
+        ai_uri = jpeg_uri(ROOT / "img-src" / "ai-print.jpg", 600, 84)
+        ai_card = (
+            '\n      <a class="store-card store-card--wide store-card--ai" '
+            'href="https://smartstore.naver.com/thisisforyou_poster/products/13934611893" '
+            'target="_blank" rel="noopener">\n'
+            f'        <img class="thumb" src="{ai_uri}" width="600" height="600" '
+            'alt="AI 사진 인쇄 포스터 — 제미나이·챗GPT 사진 300DPI 업스케일 인쇄">\n'
+            '        <span class="card-text">\n'
+            '          <span class="card-name">AI 사진 인쇄 포스터</span>\n'
+            '          <span class="card-badge">프롬프트로 만든 AI 사진 인쇄</span>\n'
+            '          <span class="card-meta">A4 7,900원 · A3 11,900원 · 300DPI 업스케일</span>\n'
+            '        </span>\n'
+            '        <svg class="card-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
+            '<path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.4" '
+            'stroke-linecap="round" stroke-linejoin="round"/></svg>\n'
+            '      </a>'
+        )
+        html = re.sub(
+            r'(<div class="store-cards">\s*<!-- \[SMART STORE PRODUCTS\][^>]*?-->)',
+            lambda m: m.group(1) + ai_card, html, count=1,
+        )
+        html = html.replace("[SMART STORE PRODUCTS] 상품 5종", "[SMART STORE PRODUCTS] 상품 6종")
+
     # 기존 두 프롬프트 끝에 300 DPI 문구 추가
     def add_dpi(m):
         body = m.group(2)
