@@ -108,7 +108,7 @@ def apply_site_updates(html: str) -> str:
         ai_uri = jpeg_uri(ROOT / "img-src" / "ai-print.jpg", 600, 84)
         ai_card = (
             '\n      <a class="store-card store-card--wide store-card--ai" '
-            'href="https://smartstore.naver.com/thisisforyou_poster/products/13934611893" '
+            'href="https://mkt.shopping.naver.com/link/6b1a02007b68d769a6a0f1cc" '
             'target="_blank" rel="noopener">\n'
             f'        <img class="thumb" src="{ai_uri}" width="600" height="600" '
             'alt="AI 사진 인쇄 포스터 — 제미나이·챗GPT 사진 300DPI 업스케일 인쇄">\n'
@@ -127,6 +127,12 @@ def apply_site_updates(html: str) -> str:
             lambda m: m.group(1) + ai_card, html, count=1,
         )
         html = html.replace("[SMART STORE PRODUCTS] 상품 5종", "[SMART STORE PRODUCTS] 상품 6종")
+
+    # AI 사진 인쇄 카드 링크는 판매자 마케팅 링크로 고정 (2026-12-10 발급)
+    html = html.replace(
+        'href="https://smartstore.naver.com/thisisforyou_poster/products/13934611893"',
+        'href="https://mkt.shopping.naver.com/link/6b1a02007b68d769a6a0f1cc"',
+    )
 
     # 기존 두 프롬프트 끝에 300 DPI 문구 추가
     def add_dpi(m):
