@@ -254,11 +254,34 @@ LOOK: vintage photo booth print — warm 1970s colour grade, soft studio flash, 
 
 """ + DPI
 
+SNOWHEART = LIKENESS + """
+
+Edit the uploaded photo into a HEART-SHAPED SNOW WINDOW PORTRAIT — the child looks down through a heart cut cleanly through a thick wall of snow, against a brilliant blue winter sky.
+
+COMPOSITION: the heart-shaped snow opening sits EXACTLY in the centre of the 3:4 vertical frame, both horizontally and vertically, at a medium-large size (about 55% of the frame height) — never small, never a narrow slot. A thick band of white snow fills all four borders: a wide band above the two round lobes of the heart, wide snow on the left and right, and a thick bank below the pointed tip, so the heart is fully surrounded by snow on every side.
+
+THE CHILD IN THE OPENING: the child stands behind the thick snow wall, on the far side of it, so the crisp cut snow rim of the heart passes slightly IN FRONT of the shoulders and the sides of the jacket and the very bottom of the heart stays partly covered by the near snow edge — never paste the child in front of the snow. Head, shoulders and the top of the padded jacket sit comfortably inside the opening with clear blue sky around them, one step further from the lens than a close-up: the face is about a quarter of the frame width.
+
+PROPORTION LOCK: keep the child's real face proportions exactly as in the photo — the same size and shape of eyes, the same nose length and bridge height, the same cheek fullness, the same jawline and chin length, the same mouth size, the same age. Do not widen or enlarge the eyes, do not slim the face, do not lengthen the chin, do not make the child prettier or older.
+
+CAMERA ANGLE: the camera is clearly LOWER than the child, tucked low inside the snow bank below the heart opening, so the child leans forward over the top edge of the heart and looks DOWN into the lens, seen slightly from below: the chin dips gently toward the chest, the brow line comes forward, the fringe falls forward, the eyes angle down at the low lens without changing their shape or look, and the mouth is in a happy broad open-mouth laugh. The face stays frontal — not in profile, not tilted sideways — so every feature still reads exactly as in the uploaded photo; the downward tilt is only gentle, ten to fifteen degrees.
+
+SNOW SURFACE: real packed powder snow — matte, granular and slightly uneven, with fine crystalline sparkle where the sun grazes it, tiny shadows in the pits of the surface, small clumps and crumbs along the cut edge of the heart. Natural photographic snow: NOT glossy, NOT creamy or frosting-like swirls, no plastic shine, and no glowing white halo traced around the rim of the heart. A few loose snow crystals drift in the air.
+
+BACKGROUND: behind the child a brilliant, clear, vivid BLUE winter sky — deep cyan-cerulean, crisp clean air, bright midday winter sunlight — with a couple of snow-laden tips of dark evergreen branches curling into the top corners inside the heart and a few snowflakes glinting. Absolutely no grey, no overcast white sky, no fog, no cloud cover.
+
+WARDROBE: cosy winter clothes — a soft padded quilted winter jacket, a plain chunky knitted beanie with NO fur trim and NO fur-lined hood, and a thick knitted scarf around the neck. The hair must stay exactly as in the photo under and around the hat — no extra curls, no pigtails, no side puffs, no fur clumps beside the face.
+
+LOOK: a real snapshot, as if taken on an iPhone or 35mm film by a parent — natural bright winter daylight on the face, true photorealistic skin texture, gentle shallow depth of field with the foreground snow rim very slightly soft and the face in sharp focus, fine film grain, honest colour. No text, no watermark, no border, no frame graphic. Output: 3:4 vertical portrait.
+
+""" + DPI
+
 PROMPTS.update({
     "prompt-snow-santa": SNOW_SANTA,
     "prompt-snow-rudolph": SNOW_RUDOLPH,
     "prompt-peephole": PEEPHOLE,
     "prompt-santa3cut": SANTA3CUT,
+    "prompt-snowheart": SNOWHEART,
 })
 
 # ────────────────────────── 4. 이미지 → data URI ──────────────────────────
@@ -592,4 +615,26 @@ build("santa3cut", dict(
     + "\n\n      " + USAGE + "\n\n      " + prompt_card("PROMPT · 3-CUT SANTA", "prompt-santa3cut", "santa3cut")
     + "\n\n      " + SCROLL_CTA,
     prompts=["prompt-santa3cut"],
+))
+
+build("snowheart", dict(
+    title="너를위한포스터 · 눈 하트 파란 하늘 스냅 | 크리스마스 AI 사진 프롬프트",
+    desc="아이 사진 한 장으로 만드는 눈 하트 파란 하늘 스냅. 두꺼운 눈벽을 하트 모양으로 뚫고 그 위에서 아래 카메라를 내려다보는 아이. 제미나이(Gemini)에 사진을 올리고 프롬프트를 복사해 붙여넣기만 하세요. 너를위한포스터.",
+    og_title="눈 하트 파란 하늘 스냅 · 크리스마스 AI 프롬프트",
+    og_desc="하트 모양 눈구멍 정중앙, 아래 카메라를 내려다보는 아이와 맑은 파란 겨울 하늘. 사진 한 장 + 프롬프트 한 번이면 끝.",
+    og_alt="눈 하트 파란 하늘 스냅 예시 화보",
+    url="https://thisisforyouposter.github.io/snowheart/",
+    tag="CONCEPT 06 · SNOW HEART",
+    h1="눈 하트<br><em>파란 하늘</em> 스냅",
+    lede="두꺼운 눈벽을 하트 모양으로 뚫고, 그 위에서 아래쪽 카메라를 내려다보며 활짝 웃는 아이. 뒤로는 맑고 진한 파란 겨울 하늘이 가득합니다.",
+    kicker="CONCEPT 06",
+    section_title="정중앙 하트 눈구멍 · 파란 겨울 하늘",
+    section_sub="이 페이지에서는 눈 하트 컨셉 하나만 담았어요.",
+    body=shots(
+        ("work/xmas-site/img-src/snowheart-daughter.jpg", "눈 하트 파란 하늘 스냅 예시 (딸)", "딸 버전"),
+        ("work/xmas-site/img-src/snowheart-son.jpg", "눈 하트 파란 하늘 스냅 예시 (아들)", "아들 버전"),
+    )
+    + "\n\n      " + USAGE + "\n\n      " + prompt_card("PROMPT · SNOW HEART", "prompt-snowheart", "snowheart")
+    + "\n\n      " + SCROLL_CTA,
+    prompts=["prompt-snowheart"],
 ))
